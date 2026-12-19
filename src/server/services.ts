@@ -4,6 +4,8 @@ import { AuditService } from './audit/audit.service'
 import type { AccessConfig } from './auth/access'
 import { AuthRepo } from './auth/auth.repo'
 import { AuthService } from './auth/auth.service'
+import { StaffRepo } from './staff/staff.repo'
+import { StaffService } from './staff/staff.service'
 
 type Bindings = Omit<Env, keyof AccessConfig> & AccessConfig
 export const buildServices = (env: Bindings) => {
@@ -12,6 +14,7 @@ export const buildServices = (env: Bindings) => {
   return {
     auth: new AuthService(new AuthRepo(db), env, audit),
     audit: new AuditService(audit),
+    staff: new StaffService(new StaffRepo(db), audit),
   }
 }
 export type Services = ReturnType<typeof buildServices>
