@@ -21,3 +21,7 @@ export const staffAction = z.strictObject({})
 
 export type CreateStaff = z.infer<typeof createStaff>
 export type EditStaff = z.infer<typeof editStaff>
+
+export type StaffKind = CreateStaff['kind']
+/** `GET /api/me` */
+export type Me = { id: number; name: string; email: string; kind: StaffKind }
