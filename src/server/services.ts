@@ -8,13 +8,18 @@ import { AuthService } from './auth/auth.service'
 type Bindings = Omit<Env, keyof AccessConfig> & AccessConfig
 export const buildServices = (env: Bindings) => {
   const db = drizzle(env.DB)
+  const audit = new AuditRepo(db)
   return {
-    auth: new AuthService(new AuthRepo(db), env),
-    audit: new AuditService(new AuditRepo(db)),
+    auth: new AuthService(new AuthRepo(db), env, audit),
+    audit: new AuditService(audit),
   }
 }
 export type Services = ReturnType<typeof buildServices>
 export type AppEnv = {
   Bindings: Bindings
-  Variables: { services: Services; staff: Awaited<ReturnType<AuthService['authenticate']>> }
+  Variables: {
+    services: Services
+    staff: Awaited<ReturnType<AuthService['authenticate']>>
+    actor: Awaited<ReturnType<AuthService['resolveActor']>>
+  }
 }

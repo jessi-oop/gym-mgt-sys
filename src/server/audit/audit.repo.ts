@@ -1,4 +1,4 @@
-import { and, desc, eq, gte, lt, type SQL } from 'drizzle-orm'
+import { and, desc, eq, gte, lt, sql, type SQL } from 'drizzle-orm'
 import type { BatchItem } from 'drizzle-orm/batch'
 import type { DrizzleD1Database } from 'drizzle-orm/d1'
 import { auditLog } from '../db/schema'
@@ -30,12 +30,31 @@ export class AuditRepo {
     this.db = db
   }
 
-  entry({ before, after, ...fields }: AuditEntry) {
-    return this.db.insert(auditLog).values({
-      ...fields,
-      beforeJson: snapshot(before),
-      afterJson: snapshot(after),
-    })
+  entry({ before, after, ...fields }: AuditEntry, options?: { onlyIfChanged: boolean }) {
+    const beforeJson = snapshot(before)
+    const afterJson = snapshot(after)
+    const insert = this.db.insert(auditLog)
+    if (!options?.onlyIfChanged) return insert.values({ ...fields, beforeJson, afterJson })
+
+    // SQLite changes() refers to the immediately preceding statement in this batch.
+    // If a conditional update lost a race, it must leave no audit entry.
+    return insert.select(
+      this.db
+        .select({
+          id: sql`null`.as('id'),
+          actorType: sql`${fields.actorType}`.as('actorType'),
+          actorId: sql`${fields.actorId}`.as('actorId'),
+          viaId: sql`${fields.viaId ?? null}`.as('viaId'),
+          action: sql`${fields.action}`.as('action'),
+          entityType: sql`${fields.entityType}`.as('entityType'),
+          entityId: sql`${fields.entityId}`.as('entityId'),
+          beforeJson: sql`${beforeJson && JSON.stringify(beforeJson)}`.as('beforeJson'),
+          afterJson: sql`${afterJson && JSON.stringify(afterJson)}`.as('afterJson'),
+          createdAt: sql`CURRENT_TIMESTAMP`.as('createdAt'),
+        })
+        .from(sql`(select changes() as changed)`)
+        .where(sql`changed > 0`),
+    )
   }
 
   batch<T extends [BatchItem<'sqlite'>, ...BatchItem<'sqlite'>[]]>(
