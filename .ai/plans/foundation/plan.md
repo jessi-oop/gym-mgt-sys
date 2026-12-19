@@ -63,7 +63,7 @@ Unit/API tests run with Vitest in the Workers pool against local D1 (`npm test`)
   - [x] 2.2 ESLint (typescript-eslint, react-hooks) + Prettier; scripts `lint`, `typecheck`, `test`, `test:e2e`, `build`, `dev`, `db:generate`, `db:migrate:local`, `db:seed:local`.
   - [x] 2.3 Vitest with `@cloudflare/vitest-plugin` (was `vitest-pool-workers`, now deprecated) (migrations applied to the test D1 in setup); Playwright against `wrangler dev`/`vite dev`; one passing smoke test each.
   - [x] 2.4 `.dev.vars.example`; confirm `.gitignore` covers `.dev.vars`, `.wrangler/`, `node_modules/`, `dist/`, Playwright reports.
-- [ ] 3. **API core**: Hono app, error handler + not-found, Zod hook, `buildServices`, typed `Env` bindings. Tests for the error shape.
+- [x] 3. **API core** (commit b4c76f2): Hono app, error handler + not-found, Zod hook, `buildServices`, typed `Env` bindings. Tests for the error shape.
 - [ ] 4. **Database**: Drizzle schema for `staff`, `devices`, `audit_log`, `settings`; first migration; seed script with made-up data.
 - [ ] 5. **Auth**: Access JWT + dev identity middleware, staff lookup, `requireOwner`, `GET /api/me`. Tests per criteria.
 - [ ] 6. **Audit**: `AuditRepo`, batch helper, `GET /api/audit` (owner, filters, pagination). Atomicity tests.
