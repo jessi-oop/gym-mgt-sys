@@ -67,7 +67,7 @@ Unit/API tests run with Vitest in the Workers pool against local D1 (`npm test`)
 - [x] 4. **Database** (commit 9414a7b): Drizzle schema for `staff`, `devices`, `audit_log`, `settings`; first migration; seed script with made-up data.
 - [x] 5. **Auth** (commit eaff3e9): Access JWT + dev identity middleware, staff lookup, `requireOwner`, `GET /api/me`. Tests per criteria.
 - [x] 6. **Audit** (commit 4f96ccf): `AuditRepo`, batch helper, `GET /api/audit` (owner, filters, pagination). Atomicity tests.
-- [ ] 7. **PIN / actor**: hashing helpers (pure, tested), `resolveActor` middleware, lockout. Tests per criteria.
+- [x] 7. **PIN / actor** (commit 4597ad2): hashing helpers (pure, tested), `resolveActor` middleware, lockout. Tests per criteria.
 - [ ] 8. **Staff management API**: routes/service/repo, all writes through actor + audit. Tests.
 - [ ] 9. **Devices API + station auth**: create (token once), list, revoke, `GET /api/station/ping`. Tests.
 - [ ] 10. **UI foundation**: Tailwind + shadcn/ui, theme mapping, fonts, React Router, TanStack Query, API client with error handling and the PIN retry, app shell, Not authorised screen.
@@ -112,3 +112,4 @@ Builders own tasks 2–13 (sequential in one worktree, except 12 and 13 which ma
 - 2026-12-19: Tasks 3 and 4 done (builder-2, builder-3 on Claude). PIN storage format fixed: salt = 16 random bytes as lower-case hex, hash = hex(SHA-256(salt-hex + pin)); task 7 must match. Seed: owner has no PIN; Maria 1234, Paolo 5678. Tasks 5–9 switch to Codex (orchestrator installs packages first). Next: task 5 (auth).
 - 2026-12-19: Task 5 done (Codex, with two fixes). Staff auth is app-wide middleware (fail closed); only `/api/health` and `/api/station/*` skip it, so task 9's station routes must use that prefix. Codex on Linux needed an AppArmor userns profile for bubblewrap; its sandbox can't open loopback, so tests/e2e are run outside it. Task 14: `ENVIRONMENT=local` is a top-level wrangler var; staging/production must set their own. Next: task 6 (audit).
 - 2026-12-19: Task 6 done (Codex high reasoning; test isolation fixed by a Claude subagent). Services write through `AuditRepo.entry()` + `AuditRepo.batch()`. D1 is shared across tests in a file: rule added to AGENTS.md. Next: task 7 (PIN / actor), must match the PIN format above.
+- 2026-12-19: Task 7 done (Codex high, no fixes). Write routes use `resolveActor` → `c.var.actor = {actorId, viaId}`. Every failed PIN attempt is audited (`staff.pin_failed`), plus `staff.pin_locked` and `staff.pin_failures_cleared`. Next: task 8 (staff API).
