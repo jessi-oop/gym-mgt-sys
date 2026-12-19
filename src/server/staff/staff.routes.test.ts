@@ -251,6 +251,17 @@ it('protects the owner from self-deactivation or a change to their own kind', as
   expect(await events()).toEqual([])
 })
 
+it('protects the owner login email while allowing another account to change email', async () => {
+  const email = 'new@example.com'
+  await denied(await request('PATCH', '/staff/1', { email }), 409, 'self_email_change')
+  expect(await stored(owner.id)).toMatchObject(owner)
+  expect(await events()).toEqual([])
+  await expectChange(() => request('PATCH', '/staff/2', { email }), 'staff.update', sam, {
+    ...sam,
+    email,
+  })
+})
+
 it('rejects invalid fields, empty edits, malformed IDs and non-four-digit PINs', async () => {
   const invalid: [string, string, unknown][] = [
     ['POST', '/staff', { ...newcomer, name: ' ' }],

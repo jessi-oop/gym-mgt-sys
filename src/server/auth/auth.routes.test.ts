@@ -44,7 +44,7 @@ it('denies missing staff and checks deactivation on the next request', async () 
   await denied()
 })
 
-it('leaves health and station outside staff auth', async () => {
+it('leaves health public and requires device auth across the station prefix', async () => {
   expect((await call('', '/health')).status).toBe(200)
-  expect((await call('', '/station/probe')).status).toBe(404)
+  expect((await call('unknown@example.com', '/station/probe')).status).toBe(401)
 })

@@ -58,6 +58,9 @@ export class StaffService {
     if (actor.actorId === id && data.kind && data.kind !== before.kind) {
       throw new AppError(409, 'self_kind_change', 'You cannot change your own account kind')
     }
+    if (actor.actorId === id && data.email && data.email !== before.email) {
+      throw new AppError(409, 'self_email_change', 'You cannot change your own email')
+    }
     const changes =
       data.kind === 'front_desk' ? { ...data, pinHash: null, pinSalt: null, ...unlocked } : data
     return this.update(actor, id, 'staff.update', before, changes)
