@@ -17,3 +17,18 @@ export const auditQuery = z
   })
 
 export type AuditQuery = z.infer<typeof auditQuery>
+
+export type AuditEntry = {
+  id: number
+  actorType: 'staff' | 'device' | 'system'
+  actorId: number | null
+  viaId: number | null
+  action: string
+  entityType: string
+  entityId: string | null
+  beforeJson: unknown
+  afterJson: unknown
+  createdAt: string
+}
+/** `GET /api/audit` */
+export type AuditPage = { items: AuditEntry[]; page: number; pageSize: number; hasMore: boolean }

@@ -25,3 +25,7 @@ export type EditStaff = z.infer<typeof editStaff>
 export type StaffKind = CreateStaff['kind']
 /** `GET /api/me` */
 export type Me = { id: number; name: string; email: string; kind: StaffKind }
+/** A row of `GET /api/staff` */
+export type StaffSummary = Me & { active: boolean; hasPin: boolean; pinLocked: boolean }
+/** A row of `GET /api/staff/actors`: who can sign a front-desk write */
+export type Actor = { id: number; name: string }

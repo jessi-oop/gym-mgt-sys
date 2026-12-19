@@ -13,7 +13,8 @@
     "enabled": true,
   },
   "upload_source_maps": true,
-  "vars": { "ENVIRONMENT": "local" },
+  // No ENVIRONMENT here: a deploy without --env must never be "local" (that enables dev sign-in).
+  // Local dev gets it from .dev.vars; E2E from vite.config.ts; tests from vitest.config.ts.
   // Local only for now; the deploy task adds database_id and the staging/production envs.
   "d1_databases": [
     {

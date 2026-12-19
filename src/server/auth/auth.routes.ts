@@ -4,7 +4,11 @@ import type { AppEnv } from '../services'
 
 export const requireStaff: MiddlewareHandler<AppEnv> = async (c, next) => {
   const assertion = c.req.header('Cf-Access-Jwt-Assertion')
-  c.set('staff', await c.var.services.auth.authenticate(assertion))
+  const devOverride = c.req.header('X-Dev-Identity')
+  c.set(
+    'staff',
+    await c.var.services.auth.authenticate(new URL(c.req.url).hostname, assertion, devOverride),
+  )
   await next()
 }
 

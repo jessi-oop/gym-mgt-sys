@@ -17,8 +17,8 @@ export class AuthService {
     this.audit = audit
   }
 
-  async authenticate(assertion?: string) {
-    const email = await identityEmail(this.config, assertion)
+  async authenticate(hostname: string, assertion?: string, devOverride?: string) {
+    const email = await identityEmail(this.config, hostname, assertion, devOverride)
     const staff = await this.repo.activeByEmail(email)
     if (!staff) throw new AppError(403, 'not_staff', 'Not authorised')
     return staff

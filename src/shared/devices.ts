@@ -11,3 +11,14 @@ export const deviceParams = z.object({
 export const revokeDevice = z.strictObject({})
 
 export type CreateDevice = z.infer<typeof createDevice>
+
+/** A row of `GET /api/devices`; times are SQLite UTC (`YYYY-MM-DD HH:MM:SS`). */
+export type DeviceSummary = {
+  id: number
+  name: string
+  createdAt: string
+  lastSeenAt: string | null
+  revoked: boolean
+}
+/** `POST /api/devices`: the token is returned this once only. */
+export type CreatedDevice = DeviceSummary & { token: string }

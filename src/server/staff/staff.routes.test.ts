@@ -292,3 +292,27 @@ it('does not log a change for a missing account', async () => {
   await denied(await request('PATCH', '/staff/999', { name: 'Missing' }), 404, 'not_found')
   expect(await events()).toEqual([])
 })
+
+it.each([owner, person, desk])('lists PIN actors (names only) to a $kind login', async (login) => {
+  const pin = { pinHash: 'h', pinSalt: 's' }
+  await db().update(staff).set(pin).where(eq(staff.id, owner.id))
+  await db().update(staff).set(pin).where(eq(staff.id, person.id))
+  await db()
+    .update(staff)
+    .set({ ...pin, kind: 'front_desk' })
+    .where(eq(staff.id, desk.id))
+  await db()
+    .insert(staff)
+    .values([
+      { ...newcomer, ...pin, active: false },
+      { name: 'Nopin', email: 'nopin@example.com', kind: 'staff' },
+    ])
+  const res = await request('GET', '/staff/actors', undefined, login.email)
+  expect(res.status).toBe(200)
+  const actors = await res.json<Record<string, unknown>[]>()
+  expect(actors).toEqual([
+    { id: owner.id, name: owner.name },
+    { id: person.id, name: person.name },
+  ])
+  for (const actor of actors) expect(Object.keys(actor).sort()).toEqual(['id', 'name'])
+})

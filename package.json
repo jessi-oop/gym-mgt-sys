@@ -12,6 +12,7 @@
     "typecheck": "npm run cf-typegen && tsc -b",
     "test": "npm run cf-typegen && vitest run",
     "test:e2e": "playwright test",
+    "e2e:db": "node -e \"require('fs').rmSync('.wrangler/e2e',{recursive:true,force:true})\" && wrangler d1 migrations apply DB --local --persist-to .wrangler/e2e && wrangler d1 execute DB --local --persist-to .wrangler/e2e --file=scripts/seed.sql && wrangler d1 execute DB --local --persist-to .wrangler/e2e --file=e2e/seed.sql",
     "cf-typegen": "wrangler types",
     "db:generate": "drizzle-kit generate",
     "db:migrate:local": "wrangler d1 migrations apply DB --local",

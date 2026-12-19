@@ -1,4 +1,4 @@
-// shortcut: placeholder content only; task 11 builds Staff, Devices, Activity log and Station.
+// Dashboard (numbers come with later plans) and the not-found page.
 export function Placeholder({ title }: { title: string }) {
   return (
     <section className="space-y-2">

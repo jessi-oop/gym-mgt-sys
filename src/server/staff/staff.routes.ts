@@ -8,6 +8,8 @@ const target = validate('param', staffParams)
 const noFields = validate('json', staffAction)
 
 export const staffRoutes = new Hono<AppEnv>()
+  // Registered before requireOwner: the front-desk PIN dialog needs the names. Answers and stops there.
+  .get('/actors', async (c) => c.json(await c.var.services.staff.actors()))
   .use('*', requireOwner)
   .get('/', async (c) => c.json(await c.var.services.staff.list()))
   .post('/', resolveActor, validate('json', createStaff), async (c) =>

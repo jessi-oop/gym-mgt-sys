@@ -27,7 +27,7 @@ const call = async (path: string, init?: RequestInit) => {
     .bind(owner)
     .run()
   return app.request(
-    `http://example.com/api${path}`,
+    `http://localhost/api${path}`,
     init,
     { ...env, ENVIRONMENT: 'local', DEV_IDENTITY_EMAIL: owner },
     createExecutionContext(),

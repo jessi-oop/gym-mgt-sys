@@ -37,6 +37,10 @@ export class StaffService {
     return this.repo.list()
   }
 
+  actors() {
+    return this.repo.actors()
+  }
+
   async create(actor: Actor, data: CreateStaff) {
     const after = { ...data, active: true }
     const entry = this.audit.entry({

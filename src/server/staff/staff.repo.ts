@@ -1,4 +1,4 @@
-import { and, eq, sql } from 'drizzle-orm'
+import { and, eq, inArray, isNotNull, sql } from 'drizzle-orm'
 import type { DrizzleD1Database } from 'drizzle-orm/d1'
 import type { CreateStaff } from '../../shared/staff'
 import { staff } from '../db/schema'
@@ -28,6 +28,21 @@ export class StaffRepo {
 
   list() {
     return this.db.select(summary).from(staff).orderBy(staff.name, staff.id)
+  }
+
+  /** People who can sign a front-desk write: names only, nothing about their account. */
+  actors() {
+    return this.db
+      .select({ id: staff.id, name: staff.name })
+      .from(staff)
+      .where(
+        and(
+          eq(staff.active, true),
+          inArray(staff.kind, ['owner', 'staff']),
+          isNotNull(staff.pinHash),
+        ),
+      )
+      .orderBy(staff.name, staff.id)
   }
 
   profile(id: number) {

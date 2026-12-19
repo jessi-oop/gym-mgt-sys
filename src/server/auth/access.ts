@@ -17,9 +17,24 @@ function teamKeys(issuer: string) {
   return cached.keys
 }
 
-export async function identityEmail(env: AccessConfig, assertion?: string) {
-  const dev = env.DEV_IDENTITY_EMAIL?.trim()
-  if (env.ENVIRONMENT === 'local' && dev) return dev.toLowerCase()
+const loopbackHosts = ['localhost', '127.0.0.1']
+
+/**
+ * The signed-in email. Only when `ENVIRONMENT=local` and the request URL's `hostname` is loopback:
+ * `devOverride` (the `X-Dev-Identity` header, used by E2E to switch people) wins over
+ * `DEV_IDENTITY_EMAIL`. Anywhere else both are ignored, so a deploy that somehow kept
+ * `ENVIRONMENT=local` still needs a real Access login.
+ */
+export async function identityEmail(
+  env: AccessConfig,
+  hostname: string,
+  assertion?: string,
+  devOverride?: string,
+) {
+  const dev = devOverride?.trim() || env.DEV_IDENTITY_EMAIL?.trim()
+  if (env.ENVIRONMENT === 'local' && loopbackHosts.includes(hostname) && dev) {
+    return dev.toLowerCase()
+  }
 
   const denied = new AppError(401, 'unauthenticated', 'Authentication required')
   const domain = env.ACCESS_TEAM_DOMAIN

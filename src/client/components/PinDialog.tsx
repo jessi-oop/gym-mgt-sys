@@ -1,3 +1,4 @@
+import { useQuery } from '@tanstack/react-query'
 import { CircleAlert } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
@@ -11,7 +12,9 @@ import {
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { setPinPrompt, type ApiError, type PinAnswer } from '@/lib/api'
+import type { Actor } from '../../shared/staff'
+import { selectClass } from '@/components/page'
+import { api, setPinPrompt, type ApiError, type PinAnswer } from '@/lib/api'
 
 type Pending = { error: ApiError; resolve: (answer: PinAnswer | null) => void }
 
@@ -21,6 +24,11 @@ export function PinDialog() {
   const [actorId, setActorId] = useState('')
   const [pin, setPin] = useState('')
   const pendingRef = useRef<Pending | null>(null)
+  const actors = useQuery({
+    queryKey: ['actors'],
+    queryFn: () => api.get<Actor[]>('/api/staff/actors'),
+    enabled: pending !== null,
+  })
 
   useEffect(() => {
     setPinPrompt(
@@ -55,7 +63,7 @@ export function PinDialog() {
           <DialogHeader>
             <DialogTitle>Who is making this change?</DialogTitle>
             <DialogDescription>
-              Enter your staff ID and your 4-digit PIN. It is used for this change only.
+              Pick your name and enter your 4-digit PIN. It is used for this change only.
             </DialogDescription>
           </DialogHeader>
           {message && (
@@ -64,17 +72,23 @@ export function PinDialog() {
             </p>
           )}
           <div className="grid gap-2">
-            <Label htmlFor="pin-actor">Staff ID</Label>
-            {/* shortcut: numeric ID because the front desk cannot list staff; switch to a name picker once an endpoint exists. */}
-            <Input
+            <Label htmlFor="pin-actor">Your name</Label>
+            <select
               id="pin-actor"
-              inputMode="numeric"
-              pattern="[1-9][0-9]*"
+              className={selectClass}
               required
               autoFocus
               value={actorId}
               onChange={(e) => setActorId(e.target.value)}
-            />
+            >
+              <option value="">{actors.isPending ? 'Loading…' : 'Choose your name'}</option>
+              {actors.data?.map((actor) => (
+                <option key={actor.id} value={actor.id}>
+                  {actor.name}
+                </option>
+              ))}
+            </select>
+            {actors.isError && <p className="text-sm text-destructive">{actors.error.message}</p>}
           </div>
           <div className="grid gap-2">
             <Label htmlFor="pin-code">PIN</Label>
