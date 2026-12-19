@@ -22,7 +22,7 @@ Admin-only web app for a local gym in the Philippines: QR check-in, members and 
 - Data stays as plain typed objects from Drizzle: no entity classes, no base repository class, no DI container, no inheritance hierarchies.
 - Stateless rules (date math, expiry checks) are pure functions with unit tests.
 - Every request body is validated with the shared schemas in `src/shared/`.
-- Every write goes in the same D1 batch as its audit-log entry.
+- Every write goes in the same D1 batch as its audit-log entry. Exception: housekeeping fields that aren't a person's action (e.g. a device's `last_seen_at`, throttled to once per 5 minutes) are written without an audit row.
 - Tests in one file share one D1 database: start each test from known state (e.g. a `beforeEach` that empties the tables the file uses); never assume a fresh database.
 - Dates and the daily job use Asia/Manila time.
 - UI uses the theme tokens from the design doc (CSS variables); no raw hex in components. Status is never shown by color alone.

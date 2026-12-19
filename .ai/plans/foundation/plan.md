@@ -69,7 +69,7 @@ Unit/API tests run with Vitest in the Workers pool against local D1 (`npm test`)
 - [x] 6. **Audit** (commit 4f96ccf): `AuditRepo`, batch helper, `GET /api/audit` (owner, filters, pagination). Atomicity tests.
 - [x] 7. **PIN / actor** (commit 4597ad2): hashing helpers (pure, tested), `resolveActor` middleware, lockout. Tests per criteria.
 - [x] 8. **Staff management API** (commit c5e959b): routes/service/repo, all writes through actor + audit. Tests.
-- [ ] 9. **Devices API + station auth**: create (token once), list, revoke, `GET /api/station/ping`. Tests.
+- [x] 9. **Devices API + station auth** (commit 3fd297e): create (token once), list, revoke, `GET /api/station/ping`. Tests.
 - [ ] 10. **UI foundation**: Tailwind + shadcn/ui, theme mapping, fonts, React Router, TanStack Query, API client with error handling and the PIN retry, app shell, Not authorised screen.
 - [ ] 11. **UI screens**: Staff, Devices, Activity log, `/station` pairing. Playwright specs `auth`, `pin`, `station`.
 - [ ] 12. **CI** [parallel with 11: edits only `.github/`]: GitHub Actions workflow (Node 24, `npm ci`, lint, typecheck, test, build; Playwright optional job).
@@ -114,3 +114,4 @@ Builders own tasks 2–13 (sequential in one worktree, except 12 and 13 which ma
 - 2026-12-19: Task 6 done (Codex high reasoning; test isolation fixed by a Claude subagent). Services write through `AuditRepo.entry()` + `AuditRepo.batch()`. D1 is shared across tests in a file: rule added to AGENTS.md. Next: task 7 (PIN / actor), must match the PIN format above.
 - 2026-12-19: Task 7 done (Codex high, no fixes). Write routes use `resolveActor` → `c.var.actor = {actorId, viaId}`. Every failed PIN attempt is audited (`staff.pin_failed`), plus `staff.pin_locked` and `staff.pin_failures_cleared`. Next: task 8 (staff API).
 - 2026-12-19: Task 8 done (Codex high, no fixes). Routes: GET/POST /api/staff, PATCH /:id, POST /:id/deactivate|reactivate, PUT /:id/pin, POST /:id/pin/unlock. Gap found: owner can edit own email and lose Access match; fix goes with task 9. Next: task 9 (devices + station auth).
+- 2026-12-19: Task 9 done (Codex high; last-seen fix by Codex). Server side complete (tasks 2–9). Device routes: POST/GET /api/devices, POST /api/devices/:id/revoke, GET /api/station/ping (Bearer). Any Bearer header off /api/station/* is 401. `last_seen_at` ≤ once per 5 min, not audited (AGENTS.md exception). Staff edit refuses own email (409 self_email_change). Next: task 10 (UI foundation) on a Claude subagent (installs).
