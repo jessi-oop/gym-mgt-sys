@@ -131,7 +131,11 @@ Manage staff accounts, create/revoke devices, edit plans and walk-in fee, view a
 
 ### Shared front-desk PC
 
-Staff share the front-desk PC. It stays logged in, but every write action asks the staff member to pick their name and enter a personal 4-digit PIN; the audit log records that person, not the logged-in session. Read-only screens need no PIN.
+Staff share the front-desk PC. It is logged in with one shared **front-desk account** (an email the developer controls), which has staff permissions, never owner permissions. Every write made through the front-desk account asks the staff member to pick their name and enter their personal 4-digit PIN; the audit log records that person (and that it came through the front-desk account). Read-only screens need no PIN.
+
+**Personal logins** (the owner on their phone, a staff member on their own device) act as themselves and need no PIN.
+
+Account kinds in `staff`: `owner`, `staff`, `front_desk`. Only `owner` and `staff` people have PINs; the `front_desk` account has none and cannot be the actor of a write.
 
 ### Developer maintenance access
 
@@ -168,6 +172,7 @@ Picked A because it is free, always on, one platform to maintain, and the develo
 - QR scanning: tablet camera in the browser.
 - Card rendering: in the browser.
 - Validation: shared schemas used by both API and UI.
+- UI toolkit: Tailwind CSS with shadcn/ui components, themed with the tokens below; React Router; TanStack Query. No hand-written inline styles.
 
 ## Code structure (decided)
 
@@ -199,7 +204,7 @@ Builder picks exact columns, types and indexes. Money in whole pesos (integers).
 
 | Table | Holds | Links |
 |---|---|---|
-| `staff` | name, email, role (owner/staff), PIN hash, PIN lock, active | |
+| `staff` | name, email, kind (owner/staff/front_desk), PIN hash, PIN lock, active | |
 | `devices` | name, token hash, revoked | |
 | `plans` | name, price, months, student | |
 | `settings` | walk-in fee, gym name (key/value) | |

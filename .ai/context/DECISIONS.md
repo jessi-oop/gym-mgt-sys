@@ -21,3 +21,5 @@
 | 2026-12-19 | Members without photos get a placeholder card until renewal | Existing members have no photos yet | developer |
 | 2026-12-19 | Archived members auto-erased after 6 months | Retention limit set by developer | developer |
 | 2026-12-19 | Local, staging and production environments; Vitest (Workers pool) + Playwright; GitHub Actions CI; manual deploys; one API error format | Safe changes and checkable criteria | Claude, accepted |
+| 2026-12-19 | Shared front-desk account (PIN per write, recorded as that staff member); personal logins need no PIN | Several staff share the front-desk PC; Access logs in one email per browser | developer |
+| 2026-12-19 | UI: Tailwind CSS + shadcn/ui themed with the design tokens; React Router; TanStack Query; npm | Developer wants a real UI toolkit, not plain CSS | developer |
