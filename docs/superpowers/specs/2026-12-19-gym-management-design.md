@@ -227,7 +227,7 @@ Builder picks exact columns, types and indexes. Money in whole pesos (integers).
 - **Local**: `wrangler dev` with local D1 and R2; SMS log provider; Access is absent locally, so a dev-only identity (set in `.dev.vars`, refused unless `ENVIRONMENT=local`) stands in for it.
 - **Staging**: a second Worker with its own D1 and R2, on `workers.dev`, sample data only. Every change goes here first.
 - **Production / demo**: its own Worker, D1 and R2. Until adoption it runs sample data with the log provider.
-- **Tests**: Vitest with the Workers pool (`@cloudflare/vitest-pool-workers`) for pure rules, services and API routes against a real local D1; Playwright end-to-end for the main flows (check-in, renew, walk-in, void). Each success criterion maps to at least one test.
+- **Tests**: Vitest with the Workers pool (`@cloudflare/vitest-plugin`) for pure rules, services and API routes against a real local D1; Playwright end-to-end for the main flows (check-in, renew, walk-in, void). Each success criterion maps to at least one test.
 - **CI**: GitHub Actions runs lint, typecheck, unit/API tests and build on every push and PR. Deploys stay manual (`wrangler deploy --env staging|production`).
 - **Errors**: every API error is `{ "error": { "code": "...", "message": "..." } }` with the right HTTP status; validation errors list fields. Workers observability logs on.
 - **Docs**: README (portfolio: what, why, stack, screenshots with sample data, how to run) and a one-page staff guide.
