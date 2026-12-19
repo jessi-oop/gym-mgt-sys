@@ -54,10 +54,10 @@ Unit/API tests run with Vitest in the Workers pool against local D1 (`npm test`)
 - **Risk first**: Task 1 proves Access on `workers.dev` with a bypass path before anything depends on it. If it fails, stop and return to the developer (fallbacks to discuss: a cheap domain, or in-app login).
 
 ## Tasks
-- [ ] 1. **Access spike (orchestrator + developer, before delegating)**
-  - [ ] 1.1 Developer creates the Cloudflare account, runs `npx wrangler login`, enables Zero Trust (free plan; note whether a card was required) and picks the team name.
-  - [ ] 1.2 Deploy a throwaway hello-world Worker to `workers.dev`; enable Access on it with a One-time PIN login and an "everyone" policy; add a **bypass** policy for `/station*` and `/api/station/*`.
-  - [ ] 1.3 Confirm: protected path asks for the email PIN and the Worker receives `Cf-Access-Jwt-Assertion`; bypass paths load without login; note the team domain and the app `aud`. Record results in the Progress log. Delete the throwaway Worker. **If any check fails, stop the plan.**
+- [x] 1. **Access spike (orchestrator + developer, before delegating)**
+  - [x] 1.1 Developer creates the Cloudflare account, runs `npx wrangler login`, enables Zero Trust (free plan; note whether a card was required) and picks the team name.
+  - [x] 1.2 Deploy a throwaway hello-world Worker to `workers.dev`; enable Access on it with a One-time PIN login and an "everyone" policy; add a **bypass** policy for `/station*` and `/api/station/*`.
+  - [x] 1.3 Confirm: protected path asks for the email PIN and the Worker receives `Cf-Access-Jwt-Assertion`; bypass paths load without login; note the team domain and the app `aud`. Record results in the Progress log. Delete the throwaway Worker. **If any check fails, stop the plan.**
 - [ ] 2. **Scaffold and tooling**
   - [ ] 2.1 C3 React + Vite template on the Cloudflare Vite plugin; add Hono for `/api/*`; TS strict; folder layout `src/server`, `src/client`, `src/shared`.
   - [ ] 2.2 ESLint (typescript-eslint, react-hooks) + Prettier; scripts `lint`, `typecheck`, `test`, `test:e2e`, `build`, `dev`, `db:generate`, `db:migrate:local`, `db:seed:local`.
@@ -98,3 +98,12 @@ Builders own tasks 2–13 (sequential in one worktree, except 12 and 13 which ma
 ## Progress log
 <!-- date: what was done, what's next, any gotchas. Update before every reset. -->
 - 2026-12-19: Plan written. Next: task 1 (Access spike) with the developer once the Cloudflare account exists.
+- 2026-12-19: **Task 1 done, Access works on workers.dev.** Team domain `jessi-build.cloudflareaccess.com`. Zero Trust free plan required a payment card. Checks on the throwaway Worker: `/` and `/api/other` → 302 to the Access login; `/station` and `/api/station/ping` → 200 without login; after the email PIN the Worker received `Cf-Access-Jwt-Assertion` with `iss` = team domain and `aud` = the app's AUD tag. Throwaway Worker deleted.
+  Gotchas for task 14 (dashboard, not docs-obvious):
+  - One-time PIN is not on by default: Zero Trust → Integrations → Identity providers → Add → One-time PIN.
+  - A hand-made self-hosted app on a workers.dev host did nothing by itself. What protects production is the Worker's **Access tab → Protect this Worker behind Access → "All traffic"** with an Allow/Everyone policy. The Domains & Routes toggle alone only covered **Previews**.
+  - Path bypass works as separate self-hosted apps with the **full** host (`<worker>.<subdomain>.workers.dev`) + path, policy Bypass/Everyone. The domain field splits host and domain: easy to drop the worker-name part.
+  - The `aud` is per Access application: read the real one from the app created for each environment and put it in `ACCESS_AUD`.
+  - Account workers.dev subdomain was auto-created as `access-spike` by the first deploy; developer to rename it (Workers & Pages → Account details → workers.dev subdomain) before task 14.
+  - Leftover dashboard items to delete: the `station`, `api/station` and `access-spike - Cloudflare Workers` Access applications.
+  Next: task 2 (builders).
