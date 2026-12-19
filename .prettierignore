@@ -1,0 +1,10 @@
+.ai/
+docs/
+AGENTS.md
+CLAUDE.md
+package-lock.json
+worker-configuration.d.ts
+dist/
+.wrangler/
+playwright-report/
+test-results/

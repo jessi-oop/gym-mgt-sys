@@ -1,0 +1,24 @@
+// https://developers.cloudflare.com/workers/wrangler/configuration/
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gym-management-sys",
+  "main": "src/server/index.ts",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "not_found_handling": "single-page-application",
+    // /api/* always reaches the Worker, never the SPA fallback
+    "run_worker_first": ["/api/*"],
+  },
+  "observability": {
+    "enabled": true,
+  },
+  "upload_source_maps": true,
+  // Local only for now; the deploy task adds database_id and the staging/production envs.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gym-management-sys",
+      "migrations_dir": "migrations",
+    },
+  ],
+}
