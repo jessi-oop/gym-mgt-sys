@@ -5,7 +5,7 @@ Status: 🔒 blocked · 🟢 ready · 🔨 in progress · ✅ done
 Build order; each is one `/plan` feature. Success criteria numbers refer to the design doc.
 
 ## Now
-- 🟢 **foundation**: scaffold (Hono + React + Vite + Drizzle + D1 + R2), validation commands and baseline, theme tokens, Cloudflare Access login (verify workers.dev support first), owner/staff roles, staging + production environments, CI, staff PINs, devices, audit log, deploy to Cloudflare. Criteria 13, 14, 15 (partly).
+- 🔨 **foundation** (task 1 of 15 done): scaffold (Hono + React + Vite + Drizzle + D1 + R2), validation commands and baseline, theme tokens, Cloudflare Access login (verify workers.dev support first), owner/staff roles, staging + production environments, CI, staff PINs, devices, audit log, deploy to Cloudflare. Criteria 13, 14, 15 (partly).
 
 ## Next
 - 🔒 **members-and-card**: member CRUD, photo upload, consent, archive/erase, plans and settings, ID card PNG, reissue. Criteria 6, 16. Needs foundation.

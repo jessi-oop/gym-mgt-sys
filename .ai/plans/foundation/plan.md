@@ -107,3 +107,4 @@ Builders own tasks 2–13 (sequential in one worktree, except 12 and 13 which ma
   - Account workers.dev subdomain was auto-created as `access-spike` by the first deploy; developer to rename it (Workers & Pages → Account details → workers.dev subdomain) before task 14.
   - Leftover dashboard items to delete: the `station`, `api/station` and `access-spike - Cloudflare Workers` Access applications.
   Next: task 2 (builders).
+- 2026-12-19: Developer renamed the workers.dev subdomain to `jessi-build` (Workers serve at `<worker>.jessi-build.workers.dev`) and deleted the three leftover spike Access applications. Task 14 prerequisites clear.
