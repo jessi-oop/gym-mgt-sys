@@ -1,12 +1,18 @@
 import { drizzle } from 'drizzle-orm/d1'
+import { AuditRepo } from './audit/audit.repo'
+import { AuditService } from './audit/audit.service'
 import type { AccessConfig } from './auth/access'
 import { AuthRepo } from './auth/auth.repo'
 import { AuthService } from './auth/auth.service'
 
 type Bindings = Omit<Env, keyof AccessConfig> & AccessConfig
-export const buildServices = (env: Bindings) => ({
-  auth: new AuthService(new AuthRepo(drizzle(env.DB)), env),
-})
+export const buildServices = (env: Bindings) => {
+  const db = drizzle(env.DB)
+  return {
+    auth: new AuthService(new AuthRepo(db), env),
+    audit: new AuditService(new AuditRepo(db)),
+  }
+}
 export type Services = ReturnType<typeof buildServices>
 export type AppEnv = {
   Bindings: Bindings

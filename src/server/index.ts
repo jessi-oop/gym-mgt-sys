@@ -1,4 +1,5 @@
 import { Hono } from 'hono'
+import { auditRoutes } from './audit/audit.routes'
 import { authRoutes, requireStaff } from './auth/auth.routes'
 import { notFound, onError } from './errors'
 import { buildServices, type AppEnv } from './services'
@@ -20,5 +21,6 @@ app.use((c, next) =>
 
 app.get('/health', (c) => c.json({ ok: true }))
 app.route('/', authRoutes)
+app.route('/', auditRoutes)
 
 export default app satisfies ExportedHandler<Env>
