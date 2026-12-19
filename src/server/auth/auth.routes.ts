@@ -1,0 +1,16 @@
+import { Hono, type MiddlewareHandler } from 'hono'
+import { AppError } from '../errors'
+import type { AppEnv } from '../services'
+
+export const requireStaff: MiddlewareHandler<AppEnv> = async (c, next) => {
+  const assertion = c.req.header('Cf-Access-Jwt-Assertion')
+  c.set('staff', await c.var.services.auth.authenticate(assertion))
+  await next()
+}
+
+export const requireOwner: MiddlewareHandler<AppEnv> = async (c, next) => {
+  if (c.var.staff?.kind !== 'owner') throw new AppError(403, 'not_owner', 'Owner required')
+  await next()
+}
+
+export const authRoutes = new Hono<AppEnv>().get('/me', (c) => c.json(c.var.staff))

@@ -1,3 +1,6 @@
 # Copy to .dev.vars for local dev. Placeholders only; never real data or secrets.
 ENVIRONMENT=local
 DEV_IDENTITY_EMAIL=owner@example.com
+# Leave empty when using the local dev identity.
+ACCESS_TEAM_DOMAIN=
+ACCESS_AUD=

@@ -1,9 +1,14 @@
-import type { ExecutionContext } from 'hono'
+import { drizzle } from 'drizzle-orm/d1'
+import type { AccessConfig } from './auth/access'
+import { AuthRepo } from './auth/auth.repo'
+import { AuthService } from './auth/auth.service'
 
-/** Per-request services. Later tasks add repos and services here, built from `env` and `ctx`. */
-export type Services = Record<string, never>
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars -- placeholder until later tasks add services
-export const buildServices = (_env: Env, _ctx: ExecutionContext): Services => ({})
-
-export type AppEnv = { Bindings: Env; Variables: { services: Services } }
+type Bindings = Omit<Env, keyof AccessConfig> & AccessConfig
+export const buildServices = (env: Bindings) => ({
+  auth: new AuthService(new AuthRepo(drizzle(env.DB)), env),
+})
+export type Services = ReturnType<typeof buildServices>
+export type AppEnv = {
+  Bindings: Bindings
+  Variables: { services: Services; staff: Awaited<ReturnType<AuthService['authenticate']>> }
+}

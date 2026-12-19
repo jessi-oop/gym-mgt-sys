@@ -13,6 +13,7 @@
     "enabled": true,
   },
   "upload_source_maps": true,
+  "vars": { "ENVIRONMENT": "local" },
   // Local only for now; the deploy task adds database_id and the staging/production envs.
   "d1_databases": [
     {

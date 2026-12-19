@@ -19,8 +19,20 @@ app.get('/__test/crash', () => {
   throw new Error('secret internals at db.ts:42')
 })
 
-const call = (path: string, init?: RequestInit) =>
-  app.request(`http://example.com/api${path}`, init, env, createExecutionContext())
+const owner = 'owner@example.com'
+const call = async (path: string, init?: RequestInit) => {
+  await env.DB.prepare(
+    "INSERT OR IGNORE INTO staff (name, email, kind) VALUES ('Owner', ?, 'owner')",
+  )
+    .bind(owner)
+    .run()
+  return app.request(
+    `http://example.com/api${path}`,
+    init,
+    { ...env, ENVIRONMENT: 'local', DEV_IDENTITY_EMAIL: owner },
+    createExecutionContext(),
+  )
+}
 
 const postJson = (path: string, body: unknown) =>
   call(path, {
@@ -30,8 +42,14 @@ const postJson = (path: string, body: unknown) =>
   })
 
 describe('error format', () => {
-  it('unknown /api route is 404 in the error shape', async () => {
+  it('unknown /api route without an identity is 401, not a route probe', async () => {
     const res = await exports.default.fetch('http://example.com/api/nope')
+    expect(res.status).toBe(401)
+    expect(await res.json()).toMatchObject({ error: { code: 'unauthenticated' } })
+  })
+
+  it('unknown /api route is 404 in the error shape', async () => {
+    const res = await call('/nope')
     expect(res.status).toBe(404)
     expect(await res.json()).toEqual({ error: { code: 'not_found', message: 'Not found' } })
   })
