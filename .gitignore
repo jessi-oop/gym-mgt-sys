@@ -1,0 +1,16 @@
+# AI working files stay local; published: .ai/context/, .ai/agents/, .ai/plans/*/plan.md
+.ai/plans/*/build-report.md
+.ai/plans/*/validation.md
+.ai/plans/*/agents/*
+!.ai/plans/_template/**
+.superpowers/
+
+# Secrets and real member data (public repo)
+.env
+.env.*
+!.env.example
+.dev.vars
+!.dev.vars.example
+private/
+*.csv
+!**/fixtures/**/*.csv
