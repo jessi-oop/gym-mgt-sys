@@ -27,8 +27,13 @@ Admin-only web app for a local gym in the Philippines: QR check-in, members and 
 - UI uses the theme tokens from the design doc (CSS variables); no raw hex in components. Status is never shown by color alone.
 
 ## Validation
+Run from the repo root with Node 24 after `npm ci` (first time: `npx playwright install chromium`).
 ```
-<filled in by the project-setup feature: lint, typecheck, unit tests, build>
+npm run lint        # ESLint + Prettier check
+npm run typecheck   # wrangler types + tsc
+npm test            # Vitest in workerd against local D1
+npm run build
+npm run test:e2e    # Playwright (Chromium) against vite dev
 ```
 - Compare results with `.ai/context/BASELINE.md`. Report only new failures, and paste the raw output for them.
 - Write the results to `.ai/plans/<feature>/validation.md`.

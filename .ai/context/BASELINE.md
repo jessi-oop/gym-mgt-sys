@@ -3,15 +3,16 @@
 What the checks report on a **clean checkout**, before any of my changes. `/validate` compares against this and reports only new failures.
 Refresh it when main moves (after a merge or an update from the client), and note when.
 
-Taken: <date>    Commit: <sha>    Branch: main
-Toolchain: <language/framework versions, OS>
+Taken: 2026-12-19    Commit: 07bb4ff    Branch: foundation (not yet merged to main)
+Toolchain: Node 24.20.0, npm 12.0.2, wrangler 4.176.0, vite 8.4.4, @cloudflare/vite-plugin 1.72.3, vitest 5.1.2, @cloudflare/vitest-plugin 1.13.0, hono 5.0.3, @playwright/test 1.66.1 (Chromium), TypeScript 6.0.3, ESLint 10.17.0, typescript-eslint 8.76.0; Linux
 
 | Check | Command | Result | Known failures |
 |---|---|---|---|
-| Lint / analyze | | <n issues> | |
-| Unit tests | | <passed / failed / skipped> | |
-| Other tests | | | |
-| Build | | | |
+| Lint / analyze | `npm run lint` | 0 issues | none |
+| Typecheck | `npm run typecheck` | 0 errors | none |
+| Unit/API tests | `npm test` | 1 passed, 0 failed | none |
+| Build | `npm run build` | ok | none |
+| E2E | `npm run test:e2e` | 1 passed | none |
 
 ## Known failures (details)
-<!-- Test name, error, and whether it's flaky. These are not mine to fix unless the backlog says so. -->
+- `npm run db:generate` (drizzle-kit not installed) and `npm run db:seed:local` (no `scripts/seed.sql`) fail until foundation task 4. Not part of validation.
